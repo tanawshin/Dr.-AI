@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. AI | Healthcare Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#1B2747;--deep:#123A63;--blue:#1556C0;--bright:#45A8FF;--cyan:#8FF3FF;
+ --mut:rgba(255,255,255,.88);--soft:rgba(255,255,255,.72);--red:#FF6B6B;--ok:#5EF2C0;--warn:#FFC46B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#030a0e;font-size:16px}
+html.sim-html{background:#102c52}
+body{
+ font-family:'Segoe UI','Urbanist',sans-serif;background:#030a0e;color:#fff;min-height:100vh;overflow-x:hidden;
+}
+body.sim-mode{
+ font-family:'Urbanist','Hind Siliguri',sans-serif;font-size:16px;line-height:1.45;
+ background:radial-gradient(ellipse at 0% 100%,rgba(143,243,255,.75),transparent 45%),
+ radial-gradient(ellipse at 0% 55%,rgba(69,168,255,.55),transparent 45%),
+ linear-gradient(135deg,#1B2747,#123A63 45%,#1b66a8 75%,#102c52);
+ background-attachment:fixed;padding:22px 26px;
+}
+
+/* =========================================
+   LANDING / INTRO EXPERIENCE (message234534)
+========================================= */
+#landingRoot{min-height:100vh;background:#030a0e;color:#fff}
+body.sim-mode #landingRoot{display:none}
+#landingRoot button{font-family:inherit;cursor:pointer}
+#landingRoot .page{
+ position:fixed;inset:0;background:radial-gradient(circle,#0d2545,#051024 65%,#020612);
+ display:flex;align-items:center;justify-content:center;flex-direction:column;
+ overflow:hidden;z-index:5;transition:opacity .8s,visibility .8s;
+}
+#landingRoot .page.hide{opacity:0;visibility:hidden;pointer-events:none}
+#landingRoot .stethoscope{
+ position:absolute;width:170px;height:170px;right:-200px;bottom:-200px;
+ animation:stethoscopeMove 2.5s ease forwards;filter:drop-shadow(0 0 22px rgba(69,168,255,.7));
+}
+@keyframes stethoscopeMove{
+ 0%{right:-200px;bottom:-200px;transform:rotate(-35deg)}
+ 70%{transform:rotate(12deg) scale(1.1)}
+ 100%{right:calc(50% - 85px);bottom:calc(50% - 8px);transform:translateY(-50%) rotate(0)}
+}
+#landingRoot .intro-brand{
+ text-align:center;margin-top:150px;opacity:0;transform:translateY(60px);
+ animation:introAppear 1.2s ease forwards;animation-delay:2.3s;padding:0 16px;
+}
+#landingRoot .intro-brand h1{font-size:clamp(55px,9vw,90px);letter-spacing:3px}
+#landingRoot .intro-brand span{color:#45A8FF;text-shadow:0 0 24px rgba(69,168,255,.45)}
+#landingRoot .intro-brand p{color:#9aadb0;letter-spacing:4px;font-size:13px;margin-top:10px}
+#landingRoot .enter-btn{
+ margin-top:35px;padding:15px 55px;background:#1556C0;color:#fff;border:none;border-radius:6px;
+ letter-spacing:4px;font-weight:700;font-size:14px;opacity:0;animation:introFadeIn 1s forwards;
+ animation-delay:3.3s;box-shadow:0 0 25px rgba(69,168,255,.4);transition:.3s;
+}
+#landingRoot .enter-btn:hover{background:#2b7fff;box-shadow:0 0 34px rgba(69,168,255,.72);transform:scale(1.06)}
+@keyframes introAppear{to{opacity:1;transform:translateY(0)}}
+@keyframes introFadeIn{to{opacity:1}}
+
+#landingRoot .home-page{display:none;position:relative;min-height:100vh;background:#040c18;overflow:hidden;animation:landingPageIn 1s ease}
+#landingRoot .home-page.active{display:block}
+#landingRoot .home-page>*:not(#ecgBg){position:relative;z-index:2}
+#ecgBg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.85}
+@keyframes landingPageIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+#landingRoot .navbar{
+ height:85px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #162a48;background:rgba(5,13,28,.9);backdrop-filter:blur(10px);position:relative;z-index:2;
+}
+#landingRoot .logo{font-size:24px;font-weight:700;color:#fff}
+#landingRoot .logo span{color:#45A8FF}
+#landingRoot .logo-icon{color:#45A8FF;margin-right:8px}
+#landingRoot .nav-links{display:flex;gap:35px;align-items:center}
+#landingRoot .nav-links a{text-decoration:none;color:#b5c7dc;font-size:14px;cursor:pointer;transition:.3s}
+#landingRoot .nav-links a:hover{color:#45A8FF}
+
+#landingRoot .hero{
+ min-height:650px;padding:65px 7%;display:grid;grid-template-columns:1fr 1.15fr;gap:45px;align-items:center;
+}
+#landingRoot .hero-content h1{font-size:clamp(42px,5vw,64px);line-height:1.15;margin-bottom:25px;text-shadow:0 4px 22px rgba(4,12,24,.85)}
+#landingRoot .hero-content h1 span{color:#45A8FF}
+#landingRoot .hero-content p{color:#b4c6dc;font-size:16px;line-height:1.8;max-width:470px;margin-bottom:35px;text-shadow:0 2px 14px rgba(4,12,24,.9)}
+#landingRoot .hero-buttons{display:flex;gap:15px;flex-wrap:wrap}
+#landingRoot .demo-btn,#landingRoot .explore-btn{padding:16px 25px;border-radius:7px;font-size:14px;transition:.3s}
+#landingRoot .demo-btn{background:#2b7fff;color:#fff;border:none;font-weight:700}
+#landingRoot .demo-btn:hover{background:#45A8FF;box-shadow:0 0 28px rgba(69,168,255,.55)}
+#landingRoot .explore-btn{background:rgba(4,12,24,.65);color:#fff;border:1px solid #486488}
+#landingRoot .explore-btn:hover{border-color:#45A8FF;color:#8FF3FF}
+
+#landingRoot .mini-features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:55px}
+#landingRoot .mini-feature{color:#45A8FF}
+#landingRoot .mini-feature h4{color:#fff;font-size:12px;margin:10px 0 5px}
+#landingRoot .mini-feature p{font-size:10px;color:#9bb0c9;line-height:1.5}
+
+#landingRoot .dashboard{
+ background:rgba(8,21,41,.92);border:1px solid #1b3b68;border-radius:16px;padding:22px;
+ box-shadow:0 0 55px rgba(69,168,255,.14);transform:perspective(1200px) rotateY(-5deg);
+}
+#landingRoot .dashboard-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+#landingRoot .dashboard-header h3{font-size:14px}
+#landingRoot .live{color:#45A8FF;font-size:10px;background:rgba(69,168,255,.16);padding:6px 12px;border-radius:20px}
+#landingRoot .dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#landingRoot .dash-card{background:#0f2342;border:1px solid #1e3f70;padding:18px;border-radius:10px;min-height:125px}
+#landingRoot .dash-card small{color:#9bb2cc;font-size:11px}
+#landingRoot .dash-card h2{color:#45A8FF;margin-top:15px;font-size:27px}
+#landingRoot .heart-card{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#landingRoot .heart{font-size:100px;color:#45A8FF;text-shadow:0 0 35px #45A8FF;animation:heartbeat 2s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+#landingRoot .chart{height:65px;margin-top:15px;display:flex;align-items:end;gap:6px}
+#landingRoot .chart span{flex:1;background:linear-gradient(#45A8FF,#1556C0);border-radius:5px 5px 0 0}
+
+/* EXPLORE PAGE: distinct Royal Indigo / Sapphire-Periwinkle Blue palette */
+#landingRoot .explore-page{
+ display:none;min-height:100vh;
+ background:radial-gradient(circle at 50% 0%,#232b72 0%,#0f153e 38%,#070b22 100%);
+ padding-bottom:70px;animation:landingPageIn 1s ease;
+}
+#landingRoot .explore-page.active{display:block}
+#landingRoot .explore-page .navbar{background:#090d26;border-bottom-color:#26306e}
+#landingRoot .explore-page .logo span,#landingRoot .explore-page .logo-icon,#landingRoot .explore-page .nav-links a:hover{color:#7c8eff}
+#landingRoot .explore-header{padding:55px 7% 30px;text-align:center}
+#landingRoot .explore-header .tag{color:#8a9bff;font-size:12px;letter-spacing:4px;margin-bottom:18px}
+#landingRoot .explore-header h1{font-size:clamp(35px,5vw,55px);margin-bottom:15px}
+#landingRoot .explore-header h1 span{color:#7c8eff}
+#landingRoot .explore-header p{color:#a8b2db;font-size:15px;line-height:1.7}
+
+#landingRoot .features-container{width:86%;max-width:1250px;margin:35px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+#landingRoot .feature-card{
+ position:relative;background:linear-gradient(145deg,#141c52,#0b1031);border:1px solid #2b3880;
+ border-radius:16px;padding:35px;min-height:260px;transition:.4s;overflow:hidden;cursor:pointer;
+}
+#landingRoot .feature-card::after{
+ content:"";position:absolute;width:180px;height:180px;right:-80px;bottom:-90px;background:#6b7eff;filter:blur(100px);opacity:.16;
+}
+#landingRoot .feature-card:hover{transform:translateY(-8px);border-color:#7c8eff;box-shadow:0 10px 35px rgba(107,126,255,.22)}
+#landingRoot .feature-icon{
+ width:60px;height:60px;background:rgba(124,142,255,.15);border:1px solid rgba(124,142,255,.38);border-radius:13px;
+ display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:25px;
+}
+#landingRoot .feature-card h2{font-size:21px;margin-bottom:12px}
+#landingRoot .feature-card p{font-size:14px;line-height:1.7;color:#aeb7dd;max-width:430px}
+#landingRoot .card-link{display:inline-block;color:#8a9bff;margin-top:22px;font-size:13px;font-weight:700}
+
+#landingRoot .back-home{
+ display:block;margin:40px auto;background:transparent;color:#8a9bff;border:1px solid #6b7eff;
+ padding:13px 30px;border-radius:7px;transition:.3s;
+}
+#landingRoot .back-home:hover{background:#5c6ef8;color:#fff;border-color:#5c6ef8}
+
+#landingRoot .modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:20px}
+#landingRoot .modal.active{display:flex}
+#landingRoot .modal-content{background:#121944;border:1px solid #7c8eff;padding:32px;border-radius:15px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;text-align:center}
+#landingRoot .modal-content h2{color:#8a9bff;margin-bottom:12px}
+#landingRoot .modal-content p{color:#c0c8ea;line-height:1.7}
+#landingRoot .close-modal{margin-top:22px;padding:12px 25px;background:#5c6ef8;color:#fff;border:none;border-radius:6px;font-weight:700}
+#landingRoot .finder-box{margin-top:18px;text-align:left;border-top:1px solid #2b3880;padding-top:18px}
+#landingRoot .finder-row{display:flex;gap:8px;flex-wrap:wrap}
+#landingRoot .finder-row input{
+ flex:1;min-width:170px;padding:10px 12px;border-radius:7px;border:1px solid #354596;
+ background:#0b1031;color:#fff;font:inherit;font-size:14px;
+}
+#landingRoot .finder-row input:focus{outline:2px solid #7c8eff;border-color:#7c8eff}
+#landingRoot .finder-btn{padding:10px 14px;border-radius:7px;border:none;background:#5c6ef8;color:#fff;font-size:13px;font-weight:700}
+#landingRoot .finder-btn.sec{background:rgba(124,142,255,.16);border:1px solid #4959b5;color:#dbe0ff}
+#landingRoot .finder-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#landingRoot .finder-chips button{padding:5px 10px;border-radius:99px;border:1px solid #354596;background:#0d133a;color:#b8c2f2;font-size:12px}
+#landingRoot .finder-chips button:hover{border-color:#7c8eff;color:#fff}
+#landingRoot .finder-status{margin-top:12px;font-size:13px;color:#8FF3FF}
+#landingRoot .finder-list{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+#landingRoot .finder-item{
+ background:#0b1031;border:1px solid #2b3880;border-radius:10px;padding:12px 14px;
+ display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+#landingRoot .finder-item b{font-size:14.5px;color:#fff;display:block}
+#landingRoot .finder-item small{font-size:12px;color:#9da8da}
+#landingRoot .finder-phone{display:flex;align-items:center;gap:8px}
+#landingRoot .finder-phone span{font-size:13.5px;font-weight:700;color:#8FF3FF;letter-spacing:.3px}
+#landingRoot .copy-btn{padding:5px 10px;border-radius:6px;border:1px solid #4d5ec4;background:rgba(92,110,248,.22);color:#fff;font-size:11.5px;font-weight:600}
+#landingRoot footer{text-align:center;padding:30px;color:#788aa4;border-top:1px solid #162844;font-size:12px}
+#landingRoot .explore-page footer{border-top-color:#232d68;color:#848eb8}
+
+@media(max-width:900px){
+ #landingRoot .hero{grid-template-columns:1fr}
+ #landingRoot .dashboard{transform:none}
+ #landingRoot .mini-features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ #landingRoot .navbar{padding:0 5%}
+ #landingRoot .nav-links{gap:12px}
+ #landingRoot .nav-links a{font-size:11px}
+ #landingRoot .hero{padding:50px 6%}
+ #landingRoot .features-container{grid-template-columns:1fr;width:90%}
+ #landingRoot .feature-card{padding:25px}
+ #landingRoot .stethoscope{width:140px;height:140px}
+}
+
+/* =========================================
+   DR. AI SIMULATION DASHBOARD
+========================================= */
+#simRoot{display:none}
+body.sim-mode #simRoot{display:block;animation:simFadeIn .65s ease}
+@keyframes simFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+#simRoot button{font:inherit;color:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);border-radius:99px;transition:.25s}
+#simRoot button:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.68)}
+#simRoot button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#simRoot .glass{
+ background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(10,30,62,.46));
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+ border:1px solid rgba(255,255,255,.24);border-top-color:rgba(255,255,255,.48);
+ border-radius:28px;box-shadow:0 20px 50px rgba(5,14,34,.38),inset 0 1px 0 rgba(255,255,255,.14);
+ padding:20px;
+}
+#simRoot h3{font-weight:600;font-size:20px;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.22)}
+#simRoot .m{color:var(--mut);font-size:15px;font-weight:400}
+#simRoot .tag{font-size:14px;font-weight:600;padding:5px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.32);white-space:nowrap;background:rgba(255,255,255,.06)}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ #landingRoot .intro-brand,#landingRoot .enter-btn{opacity:1!important;transform:none!important}
+ #landingRoot .stethoscope{right:calc(50% - 85px)!important;bottom:calc(50% - 8px)!important;transform:translateY(-50%)!important}
+}
+
+#simRoot .ghost{
+ position:fixed;left:0;right:0;top:72px;text-align:center;font-size:20vw;font-weight:800;
+ letter-spacing:-.03em;background:linear-gradient(90deg,#fff,#8FF3FF 30%,#45A8FF 70%,#1556C0);
+ -webkit-background-clip:text;color:transparent;opacity:.18;z-index:-1;pointer-events:none;user-select:none;
+}
+#simRoot header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:1560px;margin:0 auto 14px}
+#simRoot .back-sim{padding:9px 16px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12)}
+#simRoot .logo{display:flex;align-items:center;gap:11px;font-size:30px;font-weight:700;letter-spacing:-.01em}
+#simRoot .logo i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--blue);font-style:normal;font-size:32px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#simRoot .sp{flex:1}
+#simRoot .seg{display:flex;padding:4px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26)}
+#simRoot .seg button{border:0;background:none;padding:9px 18px;font-size:15.5px;font-weight:500}
+#simRoot .seg button.on{background:var(--blue);font-weight:700;box-shadow:0 4px 14px rgba(21,86,192,.55)}
+#simRoot .ic{width:50px;height:50px;display:grid;place-items:center;font-size:18px;font-weight:700}
+#simRoot .ic.w{background:#fff;color:var(--navy)}
+#simRoot .hero{max-width:1560px;margin:0 auto 18px;display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap}
+#simRoot .hero h1{font-size:40px;font-weight:700;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+#simRoot .hero .m{font-size:16px;max-width:680px}
+#simRoot #banner{display:none;max-width:1560px;margin:0 auto 16px;padding:14px 22px;border-radius:18px;background:rgba(255,107,107,.24);border:1px solid var(--red);font-size:16px}
+.off #simRoot #banner{display:block}
+
+#simRoot .tabs{display:none}
+#simRoot main{max-width:1560px;margin:auto;display:grid;grid-template-columns:320px minmax(0,1fr) 440px;gap:20px;align-items:start}
+#simRoot .col{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media(max-width:1240px){
+ #simRoot main{grid-template-columns:minmax(0,1fr)}
+ #simRoot .tabs{display:flex;width:max-content;margin:0 auto 16px}
+ #simRoot .col{display:none;max-width:680px;width:100%;margin:auto}
+ #simRoot .col.show{display:flex}
+}
+
+#simRoot .phone{background:#070b16;border:2px solid #3c4b6e;border-radius:44px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.48);width:100%;max-width:320px;margin:auto}
+#simRoot .screen{height:236px;border-radius:30px;background:radial-gradient(circle at 50% 0,#2E7FD0,#123A63 62%,#0b1a36);padding:14px 16px;display:flex;flex-direction:column;text-align:center;overflow:auto;border:1px solid rgba(255,255,255,.12)}
+#simRoot .bar{display:flex;justify-content:space-between;font-size:13px;font-weight:500;color:rgba(255,255,255,.9)}
+#simRoot #scr{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:15.5px}
+#simRoot #scr big{font-size:38px;font-weight:500;letter-spacing:3px;line-height:1.15;white-space:nowrap}
+#simRoot .dial-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0}
+#simRoot .dial-slots span{
+ height:50px;border-radius:12px;display:grid;place-items:center;font-size:28px;font-weight:600;
+ background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.24);color:rgba(255,255,255,.35);transition:.2s;
+}
+#simRoot .dial-slots span.filled{
+ background:rgba(143,243,255,.16);border-color:var(--cyan);color:#fff;
+ box-shadow:0 0 12px rgba(143,243,255,.25);
+}
+#simRoot .dial-meta{font-size:13.5px;color:var(--cyan);font-weight:600}
+#simRoot .sms{text-align:left;background:rgba(255,255,255,.15);border-radius:14px;padding:11px 12px;font-size:14px;line-height:1.5;border:1px solid rgba(255,255,255,.14)}
+#simRoot .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#simRoot .pad button{height:46px;font-size:21px;font-weight:600}
+#simRoot .pad .call{background:#169a72;border-color:rgba(255,255,255,.35)}
+#simRoot .pad .end{background:#c84a55;border-color:rgba(255,255,255,.35)}
+#simRoot .pad .bksp{background:rgba(255,255,255,.14);font-size:19px}
+
+#simRoot .orbwrap{position:relative;width:240px;height:240px;margin:0 auto}
+#simRoot .orbwrap canvas{width:240px;height:240px}
+#simRoot .conf{text-align:center}
+#simRoot .conf b{font-size:74px;font-weight:300;line-height:1}
+#simRoot .conf b small{font-size:30px;font-weight:500}
+#simRoot .segbar{display:flex;gap:3px;max-width:360px;margin:10px auto 0}
+#simRoot .segbar i{flex:1;height:11px;border-radius:2px;background:rgba(255,255,255,.18)}
+#simRoot .segbar i.f{background:#fff}
+#simRoot .pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:16px}
+#simRoot .pipe div{text-align:center;font-size:13.5px;font-weight:500;padding:10px 4px;border-radius:16px;border:1px solid rgba(255,255,255,.22);color:var(--mut);transition:.3s;display:grid;place-items:center;line-height:1.25}
+#simRoot .pipe div.on{background:var(--blue);color:#fff;font-weight:600;box-shadow:0 0 18px rgba(69,168,255,.7)}
+#simRoot .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+#simRoot .chips span{font-size:14.5px;font-weight:500;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18)}
+#simRoot #log{height:270px;overflow:auto;display:flex;flex-direction:column;gap:11px;margin-top:12px;padding-right:4px}
+#simRoot .msg{max-width:85%;padding:11px 15px;border-radius:18px;background:rgba(8,26,56,.62);border:1px solid rgba(255,255,255,.1);font-size:16.5px;line-height:1.48;animation:up .35s}
+#simRoot .msg.u{align-self:flex-end;background:var(--blue);border-color:rgba(255,255,255,.22)}
+#simRoot .msg em{display:block;font-style:normal;font-size:14px;color:rgba(255,255,255,.82);margin-top:4px}
+#simRoot .msg s{display:block;text-decoration:none;font-size:13px;font-weight:700;color:var(--cyan);margin-bottom:2px}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+#simRoot #menu{display:none;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.off #simRoot #menu{display:grid}
+#simRoot #menu button{padding:12px 15px;text-align:left;font-size:15.5px;font-weight:500}
+#simRoot #menu button.on{background:var(--blue);font-weight:700}
+
+#simRoot #urg{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#simRoot #urg b{font-size:38px;font-weight:500}
+#simRoot #urg.High{background:rgba(255,107,107,.3);border-color:var(--red)}
+#simRoot #urg.Medium{background:rgba(255,196,107,.22);border-color:var(--warn)}
+#simRoot .hos{padding:13px 15px;border-radius:18px;background:rgba(255,255,255,.1);margin-top:10px;border:1.5px solid rgba(255,255,255,.12);animation:up .4s;cursor:pointer;transition:.2s}
+#simRoot .hos:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.38)}
+#simRoot .hos.sel{border-color:var(--ok);background:rgba(94,242,192,.12);box-shadow:0 6px 20px rgba(94,242,192,.14)}
+#simRoot .hos b{font-size:17px;font-weight:600}
+#simRoot .hos .dist{font-size:16px;font-weight:700;color:var(--cyan);white-space:nowrap}
+#simRoot .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#simRoot .ok{color:var(--ok)}
+
+#simRoot .map-wrap{margin-top:12px;border-radius:20px;overflow:hidden;border:1px solid rgba(143,243,255,.28);background:#081834;box-shadow:inset 0 0 30px rgba(0,0,0,.4)}
+#simRoot svg.map{width:100%;height:auto;display:block}
+#simRoot .map-pin{cursor:pointer;transition:transform .2s}
+#simRoot .map-pin:hover{filter:brightness(1.15)}
+#simRoot .map-radar{transform-box:fill-box;transform-origin:center;animation:radar 2.4s ease-out infinite}
+@keyframes radar{0%{transform:scale(.6);opacity:.85}100%{transform:scale(2.2);opacity:0}}
+#simRoot .route-flow{stroke-dasharray:8 6;animation:dashflow 1.4s linear infinite}
+@keyframes dashflow{to{stroke-dashoffset:-28}}
+#simRoot .map-detail{padding:10px 14px;background:rgba(6,18,42,.88);border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+
+#simRoot .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#simRoot .acts button{padding:14px 10px;font-size:15px;font-weight:600}
+#simRoot .acts .p{background:#fff;color:var(--navy);font-weight:700}
+#simRoot .acts .r{border-color:var(--red);background:rgba(255,107,107,.24)}
+#simRoot .acts button:disabled{opacity:.45;cursor:default;transform:none}
+#simRoot dialog{margin:auto;color:#fff;background:#163258;border:1px solid rgba(255,255,255,.4);border-radius:26px;padding:26px;max-width:420px;width:90%;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#simRoot dialog::backdrop{background:rgba(6,14,32,.7);backdrop-filter:blur(6px)}
+#simRoot dialog h3{font-size:22px}
+#simRoot dialog .acts{margin-top:20px}
+</style>
+</head>
+<body>
+
+<div id="landingRoot">
+ <!-- PAGE 1: INTRO -->
+ <section class="page" id="intro">
+  <svg class="stethoscope" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+   <path d="M45 20 V75 C45 120 75 140 100 140 C125 140 155 120 155 75 V20" stroke="#45A8FF" stroke-width="10" stroke-linecap="round"/>
+   <path d="M100 140 V160 C100 175 115 180 130 180" stroke="#e4f0ff" stroke-width="10" stroke-linecap="round"/>
+   <circle cx="145" cy="180" r="19" stroke="#45A8FF" stroke-width="9"/>
+   <circle cx="45" cy="20" r="12" fill="#45A8FF"/>
+   <circle cx="155" cy="20" r="12" fill="#45A8FF"/>
+  </svg>
+  <div class="intro-brand">
+   <h1>Dr. <span>AI</span></h1>
+   <p>INTELLIGENCE MEETS HEALTHCARE</p>
+   <button class="enter-btn" onclick="enterHome()">ENTER →</button>
+  </div>
+ </section>
+
+ <!-- PAGE 2: MAIN HOMEPAGE -->
+ <section class="home-page" id="home">
+  <canvas id="ecgBg" aria-hidden="true"></canvas>
+  <nav class="navbar">
+   <div class="logo"><span class="logo-icon">♡</span>Dr. <span>AI</span></div>
+   <div class="nav-links">
+    <a onclick="showHome()">Home</a>
+    <a onclick="showExplore()">Platform</a>
+    <a onclick="showExplore()">Solutions</a>
+    <a onclick="launchSimulation()">Request Demo</a>
+    <a href="#about">About</a>
+   </div>
+  </nav>
+
+  <div class="hero">
+   <div class="hero-content">
+    <h1>Smarter Care.<br>Faster <span>Decisions.</span></h1>
+    <p>AI-powered healthcare assistance, medical report analysis, emergency support and personal health management for a smarter and healthier future.</p>
+    <div class="hero-buttons">
+     <button class="demo-btn" onclick="launchSimulation()">Request Demo →</button>
+     <button class="explore-btn" onclick="showExplore()">Explore Platform</button>
+    </div>
+
+    <div class="mini-features">
+     <div class="mini-feature"><div>✧</div><h4>AI ANALYSIS</h4><p>Smarter insights</p></div>
+     <div class="mini-feature"><div>⌁</div><h4>HEALTH TRACKING</h4><p>Personal monitoring</p></div>
+     <div class="mini-feature"><div>♡</div><h4>HEALTH SUPPORT</h4><p>Better care access</p></div>
+     <div class="mini-feature"><div>▥</div><h4>SMART SYSTEM</h4><p>Digital healthcare</p></div>
+    </div>
+   </div>
+
+   <div class="dashboard">
+    <div class="dashboard-header">
+     <h3>Dr. AI Health Dashboard</h3>
+     <span class="live">● SYSTEM ACTIVE</span>
+    </div>
+    <div class="dashboard-grid">
+     <div class="dash-card"><small>Health Overview</small><h2>98%</h2><small>Overall health score*</small></div>
+     <div class="dash-card heart-card"><div class="heart">♥</div><small>YOUR HEALTH MATTERS</small></div>
+     <div class="dash-card"><small>Health Reports</small><h2>12</h2><small>Reports available*</small></div>
+     <div class="dash-card">
+      <small>Health Activity</small>
+      <div class="chart">
+       <span style="height:35%"></span><span style="height:70%"></span><span style="height:45%"></span>
+       <span style="height:90%"></span><span style="height:60%"></span><span style="height:80%"></span><span style="height:55%"></span>
+      </div>
+     </div>
+     <div class="dash-card"><small>Smart Assistance</small><h2>AI</h2><small>Healthcare support</small></div>
+    </div>
+   </div>
+  </div>
+
+  <footer id="about">
+   © 2026 Dr. AI | Intelligence Meets Healthcare<br><br>
+   *Illustrative dashboard data, not real patient measurements.
+  </footer>
+ </section>
+
+ <!-- PAGE 3: EXPLORE PLATFORM -->
+ <section class="explore-page" id="explore">
+  <nav class="navbar">
+   <div class="logo"><span class="logo-icon">♡</span>Dr. <span>AI</span></div>
+   <div class="nav-links">
+    <a onclick="showHome()">Home</a>
+    <a onclick="showExplore()">Platform</a>
+    <a onclick="launchSimulation()">Request Demo</a>
+   </div>
+  </nav>
+
+  <div class="explore-header">
+   <div class="tag">DISCOVER DR. AI</div>
+   <h1>Explore Our <span>Platform</span></h1>
+   <p>Everything you need for smarter healthcare, all in one intelligent platform.</p>
+  </div>
+
+  <div class="features-container">
+   <div class="feature-card" onclick="openFeature('report')">
+    <div class="feature-icon">📄</div>
+    <h2>Medical Report Analyzer</h2>
+    <p>Upload your medical reports and let AI help explain test results, medical terms and important health indicators in simple language.</p>
+    <div class="card-link">EXPLORE FEATURE →</div>
+   </div>
+   <div class="feature-card" onclick="openFeature('nearby')">
+    <div class="feature-icon">🏥</div>
+    <h2>Nearby Hospital Number Tracker</h2>
+    <p>Automatically detects or accepts your location to scrape and extract verified emergency and reception phone numbers of nearby hospitals and clinics.</p>
+    <div class="card-link">EXPLORE FEATURE →</div>
+   </div>
+   <div class="feature-card" onclick="openFeature('records')">
+    <div class="feature-icon">💙</div>
+    <h2>Personal Health Records</h2>
+    <p>Organize your health information, medical history, allergies, previous reports and medications in one convenient digital space.</p>
+    <div class="card-link">EXPLORE FEATURE →</div>
+   </div>
+   <div class="feature-card" onclick="openFeature('reminders')">
+    <div class="feature-icon">⏰</div>
+    <h2>Medicine & Health Reminders</h2>
+    <p>Manage medication schedules, set medicine reminders and keep track of appointments and routine health checkups.</p>
+    <div class="card-link">EXPLORE FEATURE →</div>
+   </div>
+  </div>
+
+  <button class="back-home" onclick="showHome()">← BACK TO HOMEPAGE</button>
+  <footer>© 2026 Dr. AI | Your Health. Our Intelligence.</footer>
+ </section>
+
+ <!-- FEATURE POPUP -->
+ <div class="modal" id="featureModal">
+  <div class="modal-content">
+   <h2 id="modalTitle">Feature</h2>
+   <p id="modalDescription">Feature information.</p>
+   <div id="modalExtra" class="finder-box" style="display:none">
+    <div class="finder-row">
+     <input id="locInput" type="text" placeholder="Enter area (e.g. Dhanmondi, Uttara, Demopur)">
+     <button class="finder-btn" type="button" onclick="scrapeNearby()">Scrape Numbers</button>
+    </div>
+    <div class="finder-chips">
+     <button type="button" onclick="quickArea('Dhanmondi')">Dhanmondi</button>
+     <button type="button" onclick="quickArea('Uttara')">Uttara</button>
+     <button type="button" onclick="quickArea('Mirpur')">Mirpur</button>
+     <button type="button" onclick="quickArea('Demopur')">Demopur</button>
+    </div>
+    <div id="finderStatus" class="finder-status"></div>
+    <div id="finderList" class="finder-list"></div>
+   </div>
+   <button class="close-modal" onclick="closeFeature()">CLOSE</button>
+  </div>
+ </div>
+</div>
+
+<div id="simRoot">
+<div class="ghost" aria-hidden="true">Dr. AI</div>
+
+<header>
+ <button class="back-sim" id="backToHomeBtn" type="button"></button>
+ <div class="logo"><i>+</i><span>Dr. AI</span></div>
+ <span class="tag" id="demoTag"></span>
+ <span class="sp"></span>
+ <div class="seg" role="group" id="connGroup">
+  <button id="on" class="on"></button>
+  <button id="off"></button>
+ </div>
+ <div class="seg" role="group" id="langGroup">
+  <button id="bn" class="on">বাংলা</button>
+  <button id="en">English</button>
+ </div>
+ <button class="ic w" id="play">▶</button>
+ <button class="ic" id="restart">↺</button>
+</header>
+
+<div class="hero">
+ <h1 id="heroTitle"></h1>
+ <span class="m" id="heroSub"></span>
+</div>
+<div id="banner" role="status"></div>
+
+<nav class="tabs seg" id="tabs">
+ <button data-t="0" id="tab0"></button>
+ <button data-t="1" id="tab1" class="on"></button>
+ <button data-t="2" id="tab2"></button>
+</nav>
+
+<main>
+ <section class="col" id="colCaller">
+  <div class="phone">
+   <div class="screen">
+    <div class="bar"><span id="barSig"></span><span id="barData"></span></div>
+    <div id="scr" aria-live="polite"></div>
+   </div>
+   <div class="pad" id="pad"></div>
+  </div>
+  <div class="glass">
+   <h3 id="callActTitle"></h3>
+   <p class="m" id="voiceSigLabel"></p>
+   <canvas id="wave" width="260" height="48" style="width:100%"></canvas>
+   <div id="dots" style="display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin-top:6px"></div>
+  </div>
+ </section>
+
+ <section class="col show" id="colAI">
+  <div class="glass">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <h3 id="liveAiTitle"></h3>
+    <span class="tag" id="state"></span>
+   </div>
+   <div class="orbwrap"><canvas id="orb" width="480" height="480"></canvas></div>
+   <div class="conf">
+    <div class="m" id="clabel"></div>
+    <b id="cnum">0<small>%</small></b>
+    <div class="segbar" id="segbar"></div>
+    <div class="m" id="cnote" style="margin-top:8px"></div>
+   </div>
+   <div class="pipe" id="pipe"></div>
+   <div id="menu"></div>
+   <div class="chips" id="chips"></div>
+  </div>
+  <div class="glass">
+   <h3 id="transTitle"></h3>
+   <div id="log" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section class="col" id="colAgent">
+  <div class="glass" id="urg">
+   <div>
+    <div class="m" id="urgLabel"></div>
+    <b id="ulv"></b>
+   </div>
+   <span class="tag" id="who"></span>
+  </div>
+
+  <div class="glass">
+   <div class="row"><h3 id="hosTitle"></h3><span class="m" id="fresh"></span></div>
+   <div id="list"></div>
+   <div class="map-wrap">
+    <svg class="map" id="mapSvg" viewBox="0 0 420 260" role="img"></svg>
+    <div class="map-detail" id="mapDetail"></div>
+   </div>
+  </div>
+
+  <div class="glass">
+   <h3 id="actsTitle"></h3>
+   <div class="acts" style="margin-top:12px">
+    <button class="p" data-a="connect" id="actConnect"></button>
+    <button data-a="ambulance" id="actAmb"></button>
+    <button data-a="takeover" id="actTake" style="grid-column:1/-1"></button>
+   </div>
+   <p class="m" id="result" style="margin-top:12px" aria-live="polite"></p>
+  </div>
+
+  <div class="glass">
+   <h3 id="sumTitle"></h3>
+   <p class="m" id="sum" style="margin-top:8px;line-height:1.7"></p>
+  </div>
+ </section>
+</main>
+
+<dialog id="dlg">
+ <h3 id="dt"></h3>
+ <p class="m" id="dlgBody" style="margin-top:10px"></p>
+ <div class="acts">
+  <button id="no"></button>
+  <button class="p" id="yes"></button>
+ </div>
+</dialog>
+</div>
+
+<script>
+const $=i=>document.getElementById(i);
+const BN_DIGITS=["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+const N=s=>lang==="bn"?String(s).replace(/\d/g,d=>BN_DIGITS[+d]):String(s);
+
+const I18N={
+ bn:{
+  title:"Dr. AI ড্যাশবোর্ড",
+  backBtn:"← ফিরে যান",
+  demoTag:"ডেমো · সিমুলেটেড ডেটা",
+  online:"অনলাইন",
+  offline:"অফলাইন",
+  offTip:"কলকারীর মোবাইল ডেটার প্রয়োজন নেই, তবে ভয়েস কলের জন্য মোবাইল সিগন্যাল প্রয়োজন।",
+  connLabel:"সংযোগ",
+  langLabel:"ভাষা",
+  viewsLabel:"দৃশ্যসমূহ",
+  playAria:"ডেমো শুরু করুন",
+  pauseAria:"ডেমো বিরতি দিন",
+  restartAria:"ডেমো পুনরায় শুরু করুন",
+  callAria:"কল করুন",
+  bkspAria:"শেষ অঙ্ক মুছুন",
+  endAria:"কল কাটুন",
+  colCaller:"কলকারীর ফোন",
+  colAI:"লাইভ এআই ভিউ",
+  colAgent:"সহায়তাকারী ড্যাশবোর্ড",
+  heroTitle:"জরুরি সেবার জন্য বুদ্ধিমত্তা",
+  heroSub:"Dr. AI দিকনির্দেশনা দেয় ও সংযোগ স্থাপন করে। এটি রোগ নির্ণয় করে না। এখানে ব্যবহৃত সব নাম, নম্বর ও তথ্য কাল্পনিক।",
+  banner:"<b>ফলব্যাক মোড: সিস্টেম সংযোগ বিচ্ছিন্ন।</b> ফোনের কীপ্যাড ব্যবহার করুন। মানব সহায়তাকারী সবসময় উপলব্ধ।",
+  tabs:["কলকারী","এআই","সহায়তাকারী"],
+  barSig:"▂▄▆ সিগন্যাল",
+  barData:"মোবাইল ডেটা: বন্ধ",
+  dialPrompt:"শর্ট কোড চাপুন (৫ অঙ্ক)",
+  dialHintEmpty:"০-৯ চাপুন অথবা কল করতে সবুজ বোতাম চাপুন",
+  dialHintReady:"কল করতে সবুজ বোতামে চাপুন",
+  dialCount:(n)=>`${N(n)} / ${N(5)} অঙ্ক`,
+  demoCallTitle:(code)=>`Dr. AI ডেমো কল (${N(code)})`,
+  connected:"সংযুক্ত",
+  smsHtml:(code)=>`<div class="sms"><b>এসএমএস (সিমুলেটেড)</b><br>ডেমো জেলা হাসপাতাল<br>০১XXX-XXXXXX<br>রেফ: DAI-${N(code)}<br>অবস্থার অবনতি হলে দ্রুত হাসপাতালে যোগাযোগ করুন।</div>`,
+  keypadTitle:"কীপ্যাড মেনু",
+  keypadHelp:"১ বুক ব্যথা · ২ দুর্ঘটনা<br>৩ গর্ভাবস্থা · ৪ অন্যান্য<br>০ মানব কর্মী",
+  connectingSim:"সহায়তাকারীকে সংযুক্ত করা হচ্ছে (সিমুলেটেড)",
+  alertedPrompt:"সহায়তাকারীকে জানানো হয়েছে। কথা বলতে ০ চাপুন।",
+  savedList:"সংরক্ষিত তালিকা: ডেমো জেলা হাসপাতাল<br>০১XXX-XXXXXX · লাইভ নয়",
+  callActTitle:"কলের কার্যকলাপ",
+  voiceSigLabel:"ভয়েস সিগন্যাল",
+  liveAiTitle:"লাইভ এআই ভিউ",
+  states:{
+   ready:"প্রস্তুত",live:"লাইভ কল",paused:"বিরতি",complete:"কল সম্পন্ন",handoff:"মানব হস্তান্তর",fallback:"ফলব্যাক মোড"
+  },
+  clabelAi:"এআই নিশ্চয়তা",
+  clabelKeypad:"কীপ্যাড ইনপুট",
+  cnoteKeypad:"কীপ্যাড ইনপুটে নিশ্চয়তার মাত্রা ব্যবহৃত হয় না",
+  cnoteStart:"ডেমো কল শুরু করতে ▶ চাপুন",
+  cnoteClarify:"স্পষ্ট করতে জিজ্ঞাসা করা হচ্ছে · মানব কর্মী উপলব্ধ",
+  cnoteEnough:"সহায়তা করার মতো যথেষ্ট তথ্য রয়েছে",
+  pipe:["ভয়েস","কথা থেকে লেখা","উদ্দেশ্য ও জরুরিতা","ম্যাচিং","উত্তর বা মানব কর্মী"],
+  transTitle:"লাইভ ট্রান্সক্রিপ্ট",
+  transEmpty:"কথোপকথন এখানে প্রদর্শিত হবে।",
+  speakers:{ai:"Dr. AI",agent:"সহায়তাকারী",caller:"কলকারী"},
+  urgLabel:"জরুরিতার মাত্রা",
+  urgLevels:{Waiting:"অপেক্ষমাণ",High:"উচ্চ",Medium:"মাঝারি",Unclear:"অস্পষ্ট"},
+  whoLabels:{ai:"এআই পরিচালনা করছে",agentOnCall:"সহায়তাকারী কলে আছেন",agentStandby:"সহায়তাকারী প্রস্তুত",agentAlerted:"সহায়তাকারীকে জানানো হয়েছে"},
+  hosTitle:"মিল পাওয়া হাসপাতালসমূহ",
+  hosWaiting:"কলকারীর তথ্যের জন্য অপেক্ষা করা হচ্ছে।",
+  freshOff:"সর্বশেষ সিঙ্ক ০২:১৫ · লাইভ নয়",
+  freshOn:"সিমুলেটেড · ২ মিনিট আগে আপডেট",
+  availOff:"উপলব্ধতা লাইভ নয়",
+  tagCached:"সংরক্ষিত",
+  tagVerified:"✓ যাচাইকৃত",
+  tagUnverified:"! অযাচাইকৃত",
+  recommended:"সেরা পছন্দ",
+  actsTitle:"পদক্ষেপসমূহ",
+  actions:{connect:"হাসপাতালে সংযুক্ত করুন",ambulance:"অ্যাম্বুলেন্স পাঠান",takeover:"কল গ্রহণ করুন"},
+  noAction:"এখনো কোনো পদক্ষেপ নেওয়া হয়নি।",
+  actionConfirmed:(a)=>`✓ সিমুলেটেড: "${a}" নিশ্চিত হয়েছে।`,
+  sumTitle:"হ্যান্ডঅফ সারাংশ",
+  sumEmpty:"কল চলার সাথে সাথে তথ্য যুক্ত হবে, যাতে কলকারীকে পুনরায় বলতে না হয়।",
+  dlgBody:"এটি একটি সিমুলেশন। কোনো বাস্তব কল, বার্তা বা অ্যাম্বুলেন্স অনুরোধ পাঠানো হবে না।",
+  cancel:"বাতিল",
+  confirm:"নিশ্চিত করুন",
+  map:{
+   aria:"কলকারী এবং নিকটবর্তী হাসপাতালের বিস্তারিত মানচিত্র",
+   hudLive:"লাইভ রুট ও ফ্যাসিলিটি ম্যাপ",
+   hudWait:"সিগন্যাল ট্রায়াঙ্গুলেশন (প্রস্তুত)",
+   compass:"উ",
+   river:"ডেমোপুর নদী",
+   highway:"মহাসড়ক এন-২",
+   bridge:"নদীর সেতু",
+   market:"ডেমোপুর বাজার",
+   callerApprox:"কলকারী (আনুমানিক)",
+   callerLocked:"কলকারী · ডেমোপুর",
+   legCaller:"কলকারী",
+   legBest:"প্রস্তাবিত",
+   legHos:"হাসপাতাল",
+   legRoute:"রুট",
+   scale:"০ — ২ কিমি — ৫ কিমি",
+   waitDetail:"কলকারীর অবস্থান ও নিকটস্থ হাসপাতাল শনাক্তের অপেক্ষায়...",
+   etaPrefix:"আনুমানিক সময়",
+   clickHint:"পিন বা কার্ডে ক্লিক করে রুট দেখুন"
+  }
+ },
+ en:{
+  title:"Dr. AI Dashboard",
+  backBtn:"← Back",
+  demoTag:"DEMO · Simulated data",
+  online:"Online",
+  offline:"Offline",
+  offTip:"The caller never needs mobile data, but a voice call still needs mobile signal.",
+  connLabel:"Connection",
+  langLabel:"Transcript language",
+  viewsLabel:"Views",
+  playAria:"Play demo",
+  pauseAria:"Pause demo",
+  restartAria:"Restart demo",
+  callAria:"Call",
+  bkspAria:"Delete last digit",
+  endAria:"End call",
+  colCaller:"Caller phone",
+  colAI:"Live AI view",
+  colAgent:"Support agent dashboard",
+  heroTitle:"Intelligence for emergency care",
+  heroSub:"Dr. AI guides and connects. It does not diagnose. All names, numbers and records here are made up.",
+  banner:"<b>Fallback mode: system connection lost.</b> Use the phone keypad. A human agent stays available.",
+  tabs:["Caller","AI","Agent"],
+  barSig:"▂▄▆ Signal",
+  barData:"Mobile data: OFF",
+  dialPrompt:"Dial short code (5 digits)",
+  dialHintEmpty:"Enter 0–9 or press the green button",
+  dialHintReady:"Press the green button to call",
+  dialCount:(n)=>`${n} / 5 digits`,
+  demoCallTitle:(code)=>`Dr. AI demo call (${code})`,
+  connected:"Connected",
+  smsHtml:(code)=>`<div class="sms"><b>SMS (simulated)</b><br>Demo District Hospital<br>01XXX-XXXXXX<br>Ref: DAI-${code}<br>If the condition worsens, contact the hospital immediately.</div>`,
+  keypadTitle:"Keypad menu",
+  keypadHelp:"1 Chest pain · 2 Accident<br>3 Pregnancy · 4 Other<br>0 Human agent",
+  connectingSim:"Connecting agent (simulated)",
+  alertedPrompt:"Agent alerted. Press 0 to speak now.",
+  savedList:"Saved list: Demo District Hospital<br>01XXX-XXXXXX · Not live",
+  callActTitle:"Call activity",
+  voiceSigLabel:"Voice signal",
+  liveAiTitle:"Live AI view",
+  states:{
+   ready:"Ready",live:"Live call",paused:"Paused",complete:"Call complete",handoff:"Human handoff",fallback:"Fallback mode"
+  },
+  clabelAi:"AI confidence",
+  clabelKeypad:"Keypad input",
+  cnoteKeypad:"Confidence is not used with keypad input",
+  cnoteStart:"Press ▶ to start the demo call",
+  cnoteClarify:"Asking to clarify · a human agent is available",
+  cnoteEnough:"Enough detail to assist",
+  pipe:["Voice","Speech to text","Intent and urgency","Match","Reply or human"],
+  transTitle:"Live transcript",
+  transEmpty:"The conversation will appear here.",
+  speakers:{ai:"Dr. AI",agent:"Support agent",caller:"Caller"},
+  urgLabel:"Urgency level",
+  urgLevels:{Waiting:"Waiting",High:"High",Medium:"Medium",Unclear:"Unclear"},
+  whoLabels:{ai:"AI handling",agentOnCall:"Agent on call",agentStandby:"Agent on standby",agentAlerted:"Agent alerted"},
+  hosTitle:"Matched hospitals",
+  hosWaiting:"Waiting for caller details.",
+  freshOff:"Last synced 02:15 · Not live",
+  freshOn:"Simulated · updated 2 min ago",
+  availOff:"availability not live",
+  tagCached:"Cached",
+  tagVerified:"✓ Verified",
+  tagUnverified:"! Unverified",
+  recommended:"Recommended",
+  actsTitle:"Actions",
+  actions:{connect:"Connect to hospital",ambulance:"Request ambulance",takeover:"Take over call"},
+  noAction:"No action taken yet.",
+  actionConfirmed:(a)=>`✓ Simulated: ${a} confirmed.`,
+  sumTitle:"Handoff summary",
+  sumEmpty:"Fills in as the call progresses, so the caller does not repeat details.",
+  dlgBody:"This is a simulation. No real call, message or ambulance request will be made.",
+  cancel:"Cancel",
+  confirm:"Confirm",
+  map:{
+   aria:"Detailed map of caller and nearby hospitals",
+   hudLive:"Live Dispatch & Facility Map",
+   hudWait:"Signal Triangulation (Standby)",
+   compass:"N",
+   river:"Demopur River",
+   highway:"Highway N-2",
+   bridge:"River Bridge",
+   market:"Demopur Market",
+   callerApprox:"Caller (approx.)",
+   callerLocked:"Caller · Demopur",
+   legCaller:"Caller",
+   legBest:"Recommended",
+   legHos:"Hospital",
+   legRoute:"Route",
+   scale:"0 — 2 km — 5 km",
+   waitDetail:"Waiting for caller location and nearby facility match...",
+   etaPrefix:"Est. travel",
+   clickHint:"Click a pin or card to inspect route"
+  }
+ }
+};
+
+const HOSPITALS=[
+ {
+  bn:{name:"ডেমো জেলা হাসপাতাল",short:"জেলা হাসপাতাল",dist:"৬.২ কিমি",eta:"১১ মি.",spec:"হৃদরোগ জরুরি সেবা",avail:"শয্যা খালি আছে বলে জানানো হয়েছে",phone:"০১XXX-XXXXXX"},
+  en:{name:"Demo District Hospital",short:"District Hospital",dist:"6.2 km",eta:"11 min",spec:"Cardiac emergency",avail:"Beds reported available",phone:"01XXX-XXXXXX"},
+  verified:true,x:326,y:114,route:"M 78 126 L 140 104 L 195 86 L 260 102 L 326 114",labelPos:"below"
+ },
+ {
+  bn:{name:"নমুনা উপজেলা স্বাস্থ্য কমপ্লেক্স",short:"উপজেলা কমপ্লেক্স",dist:"৩.১ কিমি",eta:"৬ মি.",spec:"সাধারণ জরুরি সেবা",avail:"দায়িত্বরত চিকিৎসক আছেন",phone:"০১XXX-XXXXXX"},
+  en:{name:"Sample Upazila Health Complex",short:"Upazila Complex",dist:"3.1 km",eta:"6 min",spec:"General emergency",avail:"Doctor on duty",phone:"01XXX-XXXXXX"},
+  verified:true,x:195,y:86,route:"M 78 126 L 140 104 L 195 86",labelPos:"above"
+ },
+ {
+  bn:{name:"উদাহরণ কমিউনিটি ক্লিনিক",short:"কমিউনিটি ক্লিনিক",dist:"১.৮ কিমি",eta:"৪ মি.",spec:"শুধুমাত্র প্রাথমিক চিকিৎসা",avail:"অবস্থা অজানা",phone:"০১XXX-XXXXXX"},
+  en:{name:"Example Community Clinic",short:"Community Clinic",dist:"1.8 km",eta:"4 min",spec:"First aid only",avail:"Status unknown",phone:"01XXX-XXXXXX"},
+  verified:false,x:152,y:198,route:"M 78 126 L 112 156 L 128 172 L 152 198",labelPos:"right"
+ }
+];
+
+const SCRIPT=[
+ [600,{a:1,bn:"Dr. AI থেকে বলছি। কী সমস্যা হয়েছে?",en:"This is Dr. AI. What is the problem?",p:0,c:12}],
+ [4500,{bn:"আমার বাবার বুকে খুব ব্যথা করছে।",en:"My father has bad chest pain.",p:1,c:48,chips:[{bn:"লক্ষণ: বুকে ব্যথা",en:"Symptom: chest pain"},{bn:"রোগী: কলকারীর বাবা",en:"Patient: caller's father"}]}],
+ [9000,{a:1,bn:"আপনি কোন গ্রাম বা ইউনিয়নে আছেন? কাছের কোনো পরিচিত জায়গা বলুন।",en:"Which village or union are you in? Name a nearby landmark.",p:2,c:55}],
+ [14000,{bn:"ডেমোপুর গ্রাম, বাজারের পাশে।",en:"Demopur village, beside the market.",p:1,c:72,loc:1,chips:[{bn:"অবস্থান: ডেমোপুর বাজার",en:"Location: Demopur market"}]}],
+ [18500,{a:1,bn:"উনি কি জ্ঞান আছেন? স্বাভাবিকভাবে শ্বাস নিচ্ছেন?",en:"Is he conscious? Is he breathing normally?",p:2,c:76}],
+ [23000,{bn:"জ্ঞান আছে, কিন্তু শ্বাস নিতে কষ্ট হচ্ছে।",en:"He is conscious but struggling to breathe.",p:2,c:91,u:"High",chips:[{bn:"শ্বাসকষ্ট",en:"Breathing difficulty"},{bn:"জরুরিতা: উচ্চ",en:"Urgency: High"}]}],
+ [27000,{a:1,bn:"এটি জরুরি। আমি হাসপাতাল খুঁজে একজন সহায়তাকারীকে যুক্ত করছি।",en:"This is urgent. I am finding a hospital and adding a support agent.",p:3,c:93,hos:1}],
+ [33000,{ag:1,bn:"আমি সহায়তাকারী বলছি। আপনাকে হাসপাতালে সংযোগ দিচ্ছি।",en:"This is the support agent. I am connecting you to the hospital.",p:4,c:94,take:1}],
+ [39000,{sms:1,p:4,c:94}]
+];
+
+const MENU_ITEMS={
+ "1":{bn:"বুক ব্যথা",en:"Chest pain"},
+ "2":{bn:"দুর্ঘটনা",en:"Accident"},
+ "3":{bn:"গর্ভাবস্থা",en:"Pregnancy"},
+ "4":{bn:"অন্যান্য",en:"Other"},
+ "0":{bn:"মানব কর্মী",en:"Human agent"}
+};
+
+let t=0,i=0,run=false,off=false,lang="bn",msgs=[],chips=[],speak=0,pendingActionKey=null,
+    secs=0,calling=false,dial="",activeDial="00000",confVal=0,pipeStep=-1,
+    stateKey="ready",whoKey="ai",urgKey="Waiting",hosMatched=false,locLocked=false,
+    selHos=0,lastActionKey=null,offlineKey=null,smsShown=false;
+
+const T=()=>I18N[lang];
+
+let simActive=false;
+function renderStaticChrome(){
+ const tr=T();
+ if(simActive){
+  document.documentElement.lang=lang;
+  document.title=tr.title;
+ }
+ $("demoTag").textContent=tr.demoTag;
+ $("backToHomeBtn").textContent=tr.backBtn;
+ $("connGroup").setAttribute("aria-label",tr.connLabel);
+ $("langGroup").setAttribute("aria-label",tr.langLabel);
+ $("tabs").setAttribute("aria-label",tr.viewsLabel);
+ $("colCaller").setAttribute("aria-label",tr.colCaller);
+ $("colAI").setAttribute("aria-label",tr.colAI);
+ $("colAgent").setAttribute("aria-label",tr.colAgent);
+ $("on").textContent=(off?"○ ":"● ")+tr.online;
+ $("off").textContent=(off?"● ":"○ ")+tr.offline;
+ $("off").title=tr.offTip;
+ $("play").setAttribute("aria-label",run?tr.pauseAria:tr.playAria);
+ $("restart").setAttribute("aria-label",tr.restartAria);
+ $("heroTitle").textContent=tr.heroTitle;
+ $("heroSub").textContent=tr.heroSub;
+ $("banner").innerHTML=tr.banner;
+ [$("tab0"),$("tab1"),$("tab2")].forEach((b,idx)=>b.textContent=tr.tabs[idx]);
+ $("barSig").textContent=tr.barSig;
+ $("barData").textContent=tr.barData;
+ $("callActTitle").textContent=tr.callActTitle;
+ $("voiceSigLabel").textContent=tr.voiceSigLabel;
+ $("liveAiTitle").textContent=tr.liveAiTitle;
+ $("transTitle").textContent=tr.transTitle;
+ $("urgLabel").textContent=tr.urgLabel;
+ $("hosTitle").textContent=tr.hosTitle;
+ $("actsTitle").textContent=tr.actsTitle;
+ $("actConnect").textContent=tr.actions.connect;
+ $("actAmb").textContent=tr.actions.ambulance;
+ $("actTake").textContent=tr.actions.takeover;
+ $("sumTitle").textContent=tr.sumTitle;
+ $("dlgBody").textContent=tr.dlgBody;
+ $("no").textContent=tr.cancel;
+ $("yes").textContent=tr.confirm;
+ if(pendingActionKey)$("dt").textContent=tr.actions[pendingActionKey]+"?";
+ renderPad();
+ renderPipe();
+ renderMenu();
+}
+
+function renderPad(){
+ const tr=T();
+ const keys=["1","2","3","4","5","6","7","8","9","*","0","#"];
+ $("pad").innerHTML=
+  keys.map(k=>`<button data-k="${k}">${N(k)}</button>`).join("")+
+  `<button class="call" data-act="call" aria-label="${tr.callAria}">✆</button>`+
+  `<button class="bksp" data-act="bksp" aria-label="${tr.bkspAria}">⌫</button>`+
+  `<button class="end" data-act="end" aria-label="${tr.endAria}">✕</button>`;
+}
+
+function renderPipe(){
+ const tr=T();
+ $("pipe").innerHTML=tr.pipe.map((x,k)=>`<div class="${k<=pipeStep&&!(off&&k===1)?'on':''}">${x}</div>`).join("");
+}
+
+function renderMenu(){
+ $("menu").innerHTML=Object.keys(MENU_ITEMS)
+  .sort((a,b)=>(+a||9)-(+b||9))
+  .map(k=>`<button data-k="${k}" class="${offlineKey===k?'on':''}">${N(k)} · ${MENU_ITEMS[k][lang]}</button>`)
+  .join("");
+}
+
+function renderScreen(){
+ const tr=T();
+ if(smsShown){
+  $("scr").innerHTML=tr.smsHtml(activeDial);
+  return;
+ }
+ if(off){
+  if(offlineKey){
+   const label=MENU_ITEMS[offlineKey][lang];
+   const sub=offlineKey==="0"?tr.connectingSim:tr.alertedPrompt;
+   $("scr").innerHTML=`<b>${label}</b><span class="m">${sub}</span><div class="sms">${tr.savedList}</div>`;
+  }else{
+   $("scr").innerHTML=`<b>${tr.keypadTitle}</b><span class="m">${tr.keypadHelp}</span>`;
+  }
+  return;
+ }
+ if(calling&&i>0&&i<SCRIPT.length){
+  const mm=String(secs/60|0).padStart(2,"0");
+  const ss=String(secs%60|0).padStart(2,"0");
+  $("scr").innerHTML=`<span class="m">${tr.demoCallTitle(activeDial)}</span><big>${N(mm)}:${N(ss)}</big><span class="m" style="color:var(--ok);font-weight:600">● ${tr.connected}</span>`;
+  return;
+ }
+ if(calling&&i===0){
+  $("scr").innerHTML=`<span class="m">${tr.demoCallTitle(activeDial)}</span><big>${N(activeDial)}</big><span class="m" style="color:var(--cyan)">${tr.connected}...</span>`;
+  return;
+ }
+ const slots=Array.from({length:5},(_,idx)=>{
+  const ch=dial[idx];
+  return `<span class="${ch!==undefined?'filled':''}">${ch!==undefined?N(ch):N("0")}</span>`;
+ }).join("");
+ $("scr").innerHTML=
+  `<span class="m">${tr.dialPrompt}</span>`+
+  `<div class="dial-slots" aria-label="${tr.dialCount(dial.length)}">${slots}</div>`+
+  `<div class="dial-meta">${tr.dialCount(dial.length)}</div>`+
+  `<span class="m" style="font-size:13px">${dial.length?tr.dialHintReady:tr.dialHintEmpty}</span>`;
+}
+
+function renderConf(){
+ const tr=T();
+ $("clabel").textContent=confVal===null?tr.clabelKeypad:tr.clabelAi;
+ $("cnum").innerHTML=confVal===null?"—":`${N(confVal)}<small>%</small>`;
+ [...$("segbar").children].forEach((e,k)=>e.className=confVal!==null&&k<confVal/100*28?"f":"");
+ $("cnote").textContent=
+  confVal===null?tr.cnoteKeypad:
+  confVal===0?tr.cnoteStart:
+  confVal<60?tr.cnoteClarify:tr.cnoteEnough;
+}
+
+function renderStatus(){
+ const tr=T();
+ $("state").textContent=tr.states[stateKey];
+ $("who").textContent=tr.whoLabels[whoKey];
+ $("ulv").textContent=tr.urgLevels[urgKey];
+ $("urg").className="glass "+(urgKey==="High"||urgKey==="Medium"?urgKey:"");
+ $("result").innerHTML=lastActionKey
+  ?`<span class="ok">${tr.actionConfirmed(tr.actions[lastActionKey])}</span>`
+  :tr.noAction;
+}
+
+function renderTranscriptAndChips(){
+ const tr=T();
+ const other=lang==="bn"?"en":"bn";
+ $("log").innerHTML=msgs.length
+  ?msgs.map(m=>{
+    const sp=m.ag?tr.speakers.agent:m.a?tr.speakers.ai:tr.speakers.caller;
+    return `<div class="msg ${m.a||m.ag?'':'u'}"><s>${sp}</s>${m[lang]}<em>${m[other]}</em></div>`;
+   }).join("")
+  :`<p class="m">${tr.transEmpty}</p>`;
+ $("log").scrollTop=9e4;
+ $("chips").innerHTML=chips.map(c=>`<span>${c[lang]}</span>`).join("");
+ $("sum").innerHTML=chips.length?chips.map(c=>c[lang]).join("<br>"):tr.sumEmpty;
+}
+
+function renderHospitalsAndMap(){
+ const tr=T();
+ const mp=tr.map;
+ $("fresh").textContent=hosMatched?(off?tr.freshOff:tr.freshOn):"";
+ if(!hosMatched){
+  $("list").innerHTML=`<p class="m" style="margin-top:10px">${tr.hosWaiting}</p>`;
+ }else{
+  $("list").innerHTML=HOSPITALS.map((h,k)=>{
+   const d=h[lang];
+   const tagCls=h.verified&&!off?"ok":"";
+   const tagTxt=off?tr.tagCached:(h.verified?tr.tagVerified:tr.tagUnverified);
+   return `<div class="hos${k===selHos?' sel':''}" data-h="${k}" role="button" tabindex="0">
+    <div class="row"><b>${N(k+1)}. ${d.name}</b><span class="dist">${d.dist}</span></div>
+    <div class="m" style="margin-top:3px">${d.spec} · ${off?tr.availOff:d.avail}</div>
+    <div class="row" style="margin-top:6px"><span class="m">${d.phone} · ${mp.etaPrefix}: ${d.eta}</span><span class="tag ${tagCls}">${tagTxt}</span></div>
+   </div>`;
+  }).join("");
+ }
+
+ const svg=$("mapSvg");
+ svg.setAttribute("aria-label",mp.aria);
+ const sel=HOSPITALS[selHos];
+ const callerLabel=locLocked||hosMatched?mp.callerLocked:mp.callerApprox;
+
+ // Build interactive SVG map
+ const pinsHtml=hosMatched?HOSPITALS.map((h,k)=>{
+  const isSel=k===selHos;
+  const fill=k===0?"#5EF2C0":h.verified?"#45A8FF":"#FFB86B";
+  const ring=isSel?`<circle cx="${h.x}" cy="${h.y}" r="19" fill="none" stroke="${fill}" stroke-width="2" opacity=".75"/>`:"";
+  let lx=h.x,ly=h.y+26,anchor="middle";
+  if(h.labelPos==="above"){ly=h.y-18;}
+  if(h.labelPos==="right"){lx=h.x+18;ly=h.y+4;anchor="start";}
+  const labelW=118;
+  const boxX=anchor==="start"?lx-4:lx-labelW/2;
+  return `<g class="map-pin" data-pin="${k}" role="button" tabindex="0" aria-label="${h[lang].name}">
+   ${ring}
+   <circle cx="${h.x}" cy="${h.y}" r="${isSel?13:11}" fill="${fill}" stroke="#071329" stroke-width="2.5"/>
+   <text x="${h.x}" y="${h.y+4.5}" font-size="12" font-weight="800" text-anchor="middle" fill="#071329">${N(k+1)}</text>
+   <rect x="${boxX}" y="${ly-11}" width="${labelW}" height="17" rx="5" fill="rgba(6,16,38,.88)" stroke="${isSel?fill:'rgba(255,255,255,.2)'}" stroke-width="1"/>
+   <text x="${anchor==='start'?lx+4:lx}" y="${ly+1}" font-size="10.5" font-weight="600" text-anchor="${anchor}" fill="#fff">${h[lang].short}</text>
+  </g>`;
+ }).join(""):"";
+
+ const routeHtml=hosMatched?`
+  <path d="${sel.route}" fill="none" stroke="#5EF2C0" stroke-width="6" stroke-linecap="round" opacity=".22"/>
+  <path d="${sel.route}" fill="none" stroke="#5EF2C0" stroke-width="2.8" stroke-linecap="round" class="route-flow"/>
+ `:"";
+
+ svg.innerHTML=`
+ <defs>
+  <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#071630"/><stop offset="60%" stop-color="#0b2248"/><stop offset="100%" stop-color="#091a38"/>
+  </linearGradient>
+  <linearGradient id="riverGrad" x1="0" y1="1" x2="1" y2="0">
+   <stop offset="0%" stop-color="#175d9e"/><stop offset="100%" stop-color="#2ca7d8"/>
+  </linearGradient>
+  <pattern id="gridPat" width="28" height="28" patternUnits="userSpaceOnUse">
+   <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(143,243,255,0.06)" stroke-width="1"/>
+  </pattern>
+ </defs>
+
+ <rect width="420" height="260" fill="url(#mapBg)"/>
+ <rect width="420" height="260" fill="url(#gridPat)"/>
+
+ <!-- Topographic contours & green zones -->
+ <path d="M-10 75 Q 90 40, 175 68 T 360 30 L 430 20 L 430 0 L -10 0 Z" fill="rgba(94,242,192,.045)"/>
+ <ellipse cx="68" cy="70" rx="48" ry="26" fill="rgba(94,242,192,.06)" stroke="rgba(94,242,192,.12)" stroke-dasharray="3 3"/>
+ <ellipse cx="325" cy="182" rx="64" ry="34" fill="rgba(94,242,192,.05)" stroke="rgba(94,242,192,.1)"/>
+ <path d="M10 15C85 28 135 12 220 30S340 15 410 25" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+ <path d="M250 185C295 165 345 198 415 170" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+
+ <!-- Village / Market building blocks -->
+ <g fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.1)">
+  <rect x="44" y="102" width="14" height="10" rx="2"/><rect x="62" y="98" width="12" height="11" rx="2"/>
+  <rect x="88" y="108" width="15" height="10" rx="2"/><rect x="52" y="142" width="12" height="9" rx="2"/>
+  <rect x="168" y="182" width="14" height="9" rx="2"/><rect x="174" y="196" width="12" height="10" rx="2"/>
+  <rect x="305" y="100" width="16" height="10" rx="2"/><rect x="342" y="104" width="14" height="12" rx="2"/>
+ </g>
+
+ <!-- Demopur River -->
+ <path d="M 0 220 C 80 200, 140 165, 200 135 S 280 85, 340 60 S 390 45, 420 55" fill="none" stroke="rgba(69,168,255,.26)" stroke-width="24" stroke-linecap="round"/>
+ <path d="M 0 220 C 80 200, 140 165, 200 135 S 280 85, 340 60 S 390 45, 420 55" fill="none" stroke="url(#riverGrad)" stroke-width="13" stroke-linecap="round" opacity=".88"/>
+ <path d="M 10 217 C 85 198, 142 164, 200 135 S 280 85, 340 60 S 390 45, 415 54" fill="none" stroke="rgba(143,243,255,.45)" stroke-width="1.2" stroke-dasharray="10 14"/>
+
+ <!-- Secondary roads -->
+ <path d="M 15 152 L 78 126 L 112 156 L 152 198 L 220 218" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M 195 86 L 210 38" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M 326 114 L 388 158" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="3.5" stroke-linecap="round"/>
+
+ <!-- Highway N-2 -->
+ <path d="M 10 155 L 78 126 L 140 104 L 195 86 L 260 102 L 326 114 L 415 102" fill="none" stroke="#08142b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M 10 155 L 78 126 L 140 104 L 195 86 L 260 102 L 326 114 L 415 102" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M 10 155 L 78 126 L 140 104 L 195 86 L 260 102 L 326 114 L 415 102" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-dasharray="5 5"/>
+
+ <!-- Bridges -->
+ <g stroke="#8FF3FF" stroke-width="1.6" fill="rgba(18,58,99,.9)">
+  <rect x="249" y="96" width="22" height="12" rx="2" transform="rotate(14 260 102)"/>
+  <rect x="120" y="166" width="16" height="10" rx="2" transform="rotate(42 128 171)"/>
+ </g>
+
+ <!-- Road & feature labels -->
+ <text x="292" y="75" font-size="9.5" fill="rgba(143,243,255,.78)" font-weight="600" transform="rotate(-21 292 75)">${mp.river}</text>
+ <text x="150" y="95" font-size="9" fill="rgba(255,255,255,.65)" font-weight="600" transform="rotate(-19 150 95)">${mp.highway}</text>
+ <text x="260" y="120" font-size="9" fill="rgba(143,243,255,.78)" text-anchor="middle">${mp.bridge}</text>
+ <text x="48" y="94" font-size="9.5" fill="rgba(255,255,255,.72)" font-weight="600">${mp.market}</text>
+
+ <!-- Triangulation search rings around Caller -->
+ <circle cx="78" cy="126" r="42" fill="rgba(143,243,255,.04)" stroke="rgba(143,243,255,.22)" stroke-dasharray="4 4"/>
+ <circle cx="78" cy="126" r="78" fill="none" stroke="rgba(143,243,255,.12)" stroke-dasharray="4 5"/>
+
+ <!-- Active dispatch route -->
+ ${routeHtml}
+
+ <!-- Caller Marker -->
+ <circle cx="78" cy="126" r="14" fill="#8FF3FF" opacity=".32" class="map-radar"/>
+ <circle cx="78" cy="126" r="11" fill="rgba(143,243,255,.25)"/>
+ <circle cx="78" cy="126" r="5.5" fill="#8FF3FF" stroke="#071329" stroke-width="2"/>
+ <rect x="10" y="143" width="136" height="19" rx="6" fill="rgba(6,16,38,.9)" stroke="rgba(143,243,255,.55)" stroke-width="1"/>
+ <text x="78" y="156" font-size="10.5" font-weight="700" fill="#8FF3FF" text-anchor="middle">${callerLabel}</text>
+
+ <!-- Hospital Pins -->
+ ${pinsHtml}
+
+ <!-- Top HUD status pill -->
+ <g>
+  <rect x="10" y="10" width="${hosMatched?188:204}" height="24" rx="12" fill="rgba(6,16,38,.82)" stroke="rgba(255,255,255,.2)"/>
+  <circle cx="23" cy="22" r="4" fill="${hosMatched?'#5EF2C0':'#FFC46B'}"/>
+  <text x="33" y="25.5" font-size="10.5" font-weight="600" fill="#fff">${hosMatched?mp.hudLive:mp.hudWait}</text>
+ </g>
+
+ <!-- Compass rose -->
+ <g transform="translate(394,25)">
+  <circle r="13" fill="rgba(6,16,38,.82)" stroke="rgba(255,255,255,.25)"/>
+  <polygon points="0,-9 3,0 0,-2 -3,0" fill="#8FF3FF"/>
+  <polygon points="0,9 3,0 0,2 -3,0" fill="rgba(255,255,255,.35)"/>
+  <text y="-1" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle" dy="-2">${mp.compass}</text>
+ </g>
+
+ <!-- Bottom legend & scale bar -->
+ <rect x="0" y="228" width="420" height="32" fill="rgba(5,13,30,.88)"/>
+ <line x1="0" y1="228" x2="420" y2="228" stroke="rgba(255,255,255,.14)"/>
+ <g font-size="10" font-weight="500" fill="rgba(255,255,255,.92)">
+  <circle cx="12" cy="244" r="4" fill="#8FF3FF"/><text x="20" y="247.5">${mp.legCaller}</text>
+  <circle cx="76" cy="244" r="4" fill="#5EF2C0"/><text x="84" y="247.5">${mp.legBest}</text>
+  <circle cx="166" cy="244" r="4" fill="#45A8FF"/><text x="174" y="247.5">${mp.legHos}</text>
+  <line x1="226" y1="244" x2="240" y2="244" stroke="#5EF2C0" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text x="245" y="247.5">${mp.legRoute}</text>
+ </g>
+ <g transform="translate(310,244)">
+  <line x1="0" y1="4" x2="96" y2="4" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+  <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
+  <line x1="38" y1="1" x2="38" y2="6" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
+  <line x1="96" y1="0" x2="96" y2="6" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
+  <text x="48" y="-3" font-size="9.5" fill="rgba(255,255,255,.85)" text-anchor="middle">${mp.scale}</text>
+ </g>
+ `;
+
+ if(!hosMatched){
+  $("mapDetail").innerHTML=`<span class="m" style="font-size:13.5px">${mp.waitDetail}</span>`;
+ }else{
+  const sd=sel[lang];
+  const badge=selHos===0?`<span class="tag ok" style="font-size:12px;padding:2px 9px">${tr.recommended}</span>`:"";
+  $("mapDetail").innerHTML=`
+   <div><b style="color:#fff">${N(selHos+1)}. ${sd.name}</b> ${badge}<div class="m" style="font-size:13px">${sd.spec} · ${mp.etaPrefix}: ${sd.eta} (${sd.dist})</div></div>
+   <span class="m" style="font-size:12.5px;color:var(--cyan)">${mp.clickHint}</span>
+  `;
+ }
+}
+
+function renderAll(){
+ renderStaticChrome();
+ renderScreen();
+ renderConf();
+ renderStatus();
+ renderTranscriptAndChips();
+ renderHospitalsAndMap();
+}
+
+function step(e){
+ if(e.sms){
+  smsShown=true;calling=false;run=false;speak=0;
+  stateKey="complete";
+  $("play").textContent="▶";
+  renderStaticChrome();renderScreen();renderStatus();
+  return;
+ }
+ msgs.push(e);
+ speak=60;
+ pipeStep=e.p;
+ confVal=e.c;
+ if(e.chips)chips.push(...e.chips);
+ if(e.loc)locLocked=true;
+ if(e.u)urgKey=e.u;
+ if(e.hos)hosMatched=true;
+ if(e.take){whoKey="agentOnCall";stateKey="handoff";}
+ renderPipe();
+ renderConf();
+ renderStatus();
+ renderTranscriptAndChips();
+ renderHospitalsAndMap();
+}
+
+function reset(){
+ t=i=secs=0;run=calling=smsShown=hosMatched=locLocked=false;
+ msgs=[];chips=[];speak=0;selHos=0;lastActionKey=null;offlineKey=null;
+ pipeStep=-1;
+ stateKey=off?"fallback":"ready";
+ whoKey=off?"agentStandby":"ai";
+ urgKey="Waiting";
+ confVal=off?null:0;
+ $("play").textContent="▶";
+ renderAll();
+}
+
+function toggle(){
+ if(off){press("0");return;}
+ if(i>=SCRIPT.length)reset();
+ activeDial=dial.length?dial.padEnd(5,"0"):"00000";
+ run=!run;
+ calling=true;
+ $("play").textContent=run?"❚❚":"▶";
+ stateKey=run?"live":"paused";
+ renderStaticChrome();
+ renderScreen();
+ renderStatus();
+}
+
+function press(k){
+ if(!off){
+  if(!run&&!msgs.length){
+   if(dial.length<5){
+    dial+=k;
+    renderScreen();
+   }
+  }
+  return;
+ }
+ if(!(k in MENU_ITEMS))return;
+ offlineKey=k;
+ calling=true;
+ chips=[{bn:`কীপ্যাড: ${N(k)} ${MENU_ITEMS[k].bn}`,en:`Keypad: ${k} ${MENU_ITEMS[k].en}`}];
+ pipeStep=k==="0"?4:3;
+ stateKey=k==="0"?"handoff":"fallback";
+ whoKey=k==="0"?"agentOnCall":"agentAlerted";
+ urgKey=k==="0"?"Waiting":k==="4"?"Unclear":"High";
+ hosMatched=true;
+ msgs=[{
+  a:1,
+  bn:k==="0"?"একজন সহায়তাকারীকে যুক্ত করা হচ্ছে।":"আপনার নির্বাচন পাওয়া গেছে। একজন সহায়তাকারীকে জানানো হচ্ছে।",
+  en:k==="0"?"Connecting you to a support agent.":"Your choice is received. A support agent is being alerted."
+ }];
+ renderMenu();
+ renderPipe();
+ renderStatus();
+ renderTranscriptAndChips();
+ renderHospitalsAndMap();
+ renderScreen();
+}
+
+// Event bindings
+$("segbar").innerHTML="<i></i>".repeat(28);
+$("dots").innerHTML='<i style="aspect-ratio:1;border-radius:2px;background:#fff;opacity:.2"></i>'.repeat(64);
+
+$("menu").onclick=e=>{
+ const btn=e.target.closest("button[data-k]");
+ if(btn)press(btn.dataset.k);
+};
+
+$("pad").onclick=e=>{
+ const b=e.target.closest("button");
+ if(!b)return;
+ const act=b.dataset.act;
+ if(act==="call"){
+  if(off){
+   calling=true;offlineKey=null;renderScreen();
+  }else if(!run){
+   toggle();
+  }
+ }else if(act==="bksp"){
+  if(!off&&!run&&!msgs.length&&dial.length){
+   dial=dial.slice(0,-1);
+   renderScreen();
+  }
+ }else if(act==="end"){
+  dial="";
+  reset();
+ }else if(b.dataset.k!==undefined){
+  press(b.dataset.k);
+ }
+};
+
+const introEl=$("intro");
+const homeEl=$("home");
+const exploreEl=$("explore");
+
+function enterHome(){
+ introEl.classList.add("hide");
+ setTimeout(()=>{
+  introEl.style.display="none";
+  homeEl.classList.add("active");
+  window.scrollTo(0,0);
+ },still?100:800);
+}
+function showHome(){
+ exploreEl.classList.remove("active");
+ homeEl.classList.add("active");
+ window.scrollTo(0,0);
+}
+function showExplore(){
+ homeEl.classList.remove("active");
+ exploreEl.classList.add("active");
+ window.scrollTo(0,0);
+}
+function launchSimulation(){
+ simActive=true;
+ document.documentElement.classList.add("sim-html");
+ document.body.classList.add("sim-mode");
+ renderAll();
+ window.scrollTo(0,0);
+}
+function backToHome(){
+ off=false;
+ document.body.classList.remove("sim-mode","off");
+ $("on").className="on";
+ $("off").className="";
+ dial="";
+ reset();
+ simActive=false;
+ document.documentElement.classList.remove("sim-html");
+ document.documentElement.lang="en";
+ document.title="Dr. AI | Healthcare Intelligence";
+ introEl.style.display="none";
+ exploreEl.classList.remove("active");
+ homeEl.classList.add("active");
+ sizeEcg();
+ if(still)drawEcg();
+ window.scrollTo(0,0);
+}
+$("backToHomeBtn").onclick=backToHome;
+
+const featureData={
+ report:{
+  title:"Medical Report Analyzer",
+  description:"This feature will allow users to upload medical reports and receive AI-assisted explanations of medical terms, test values and health indicators. It is designed to help users better understand their reports, not replace a doctor's interpretation."
+ },
+ nearby:{
+  title:"Nearby Hospital Number Tracker",
+  description:"Detect your location or enter an area below to scrape and display nearby hospital emergency contact numbers (frontend simulation)."
+ },
+ records:{
+  title:"Personal Health Records",
+  description:"Users can organize their medical history, allergies, medications, previous reports and other important health information in one convenient place."
+ },
+ reminders:{
+  title:"Medicine & Health Reminders",
+  description:"Users can create medication reminders, organize medicine schedules and keep track of appointments and routine health checkups."
+ }
+};
+const AREA_HOSPITALS={
+ dhanmondi:[
+  {name:"Dhanmondi Central Medical Center",dist:"0.9 km",dept:"24/7 Emergency & Cardiac",phone:"+880 1700-112233"},
+  {name:"Green Crescent General Hospital",dist:"1.6 km",dept:"Trauma & ICU Desk",phone:"+880 1800-445566"},
+  {name:"Lakeside Emergency Clinic",dist:"2.3 km",dept:"General Emergency",phone:"+880 1900-778899"}
+ ],
+ uttara:[
+  {name:"Uttara Sector-7 General Hospital",dist:"1.1 km",dept:"24/7 Emergency Ward",phone:"+880 1711-223344"},
+  {name:"North City Medical Complex",dist:"2.0 km",dept:"Cardiac & Stroke Unit",phone:"+880 1811-556677"},
+  {name:"Airport Road Health Care",dist:"2.9 km",dept:"Urgent Care Desk",phone:"+880 1911-889900"}
+ ],
+ mirpur:[
+  {name:"Mirpur Heart & Trauma Hospital",dist:"1.3 km",dept:"Cardiac Emergency",phone:"+880 1722-334455"},
+  {name:"Pallabi Specialized Clinic",dist:"2.1 km",dept:"24/7 Emergency",phone:"+880 1822-667788"},
+  {name:"National Kidney & General Care",dist:"3.0 km",dept:"ICU & Reception",phone:"+880 1922-990011"}
+ ],
+ demopur:[
+  {name:"Sample Upazila Health Complex",dist:"3.1 km",dept:"General Emergency",phone:"01XXX-XXXXXX"},
+  {name:"Demo District Hospital",dist:"6.2 km",dept:"Cardiac Emergency",phone:"01XXX-XXXXXX"},
+  {name:"Example Community Clinic",dist:"1.8 km",dept:"First Aid Desk",phone:"01XXX-XXXXXX"}
+ ]
+};
+function quickArea(area){
+ $("locInput").value=area;
+ scrapeNearby();
+}
+function escHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function scrapeNearby(coordLabel){
+ const raw=($("locInput").value||"").trim()||"Dhanmondi";
+ const safeRaw=escHtml(raw);
+ const key=Object.keys(AREA_HOSPITALS).find(k=>raw.toLowerCase().includes(k));
+ const list=key?AREA_HOSPITALS[key]:[
+  {name:`${safeRaw} City General Hospital`,dist:"1.4 km",dept:"24/7 Emergency & Trauma",phone:"+880 1755-102030"},
+  {name:`${safeRaw} Cardiac & Urgent Care`,dist:"2.6 km",dept:"Cardiac Emergency Desk",phone:"+880 1855-405060"},
+  {name:`${safeRaw} Upazila Health Complex`,dist:"3.8 km",dept:"Duty Doctor & Ambulance",phone:"+880 1955-708090"}
+ ];
+ $("finderStatus").textContent=`Scanning hospital directories near ${coordLabel||raw}...`;
+ $("finderList").innerHTML="";
+ setTimeout(()=>{
+  $("finderStatus").textContent=`✓ Scraped ${list.length} nearby hospital numbers for ${coordLabel||raw} (simulated directory data):`;
+  $("finderList").innerHTML=list.map((h,idx)=>`
+   <div class="finder-item">
+    <div><b>${idx+1}. ${h.name}</b><small>${h.dist} · ${h.dept}</small></div>
+    <div class="finder-phone"><span>${h.phone}</span><button class="copy-btn" type="button" onclick="copyPhone(this,'${h.phone}')">Copy</button></div>
+   </div>
+  `).join("");
+ },380);
+}
+function copyPhone(btn,num){
+ if(navigator.clipboard)navigator.clipboard.writeText(num).catch(()=>{});
+ btn.textContent="Copied ✓";
+ setTimeout(()=>{btn.textContent="Copy";},1400);
+}
+function openFeature(type){
+ const data=featureData[type];
+ $("modalTitle").innerText=data.title;
+ $("modalDescription").innerText=data.description;
+ const extra=$("modalExtra");
+ if(type==="nearby"){
+  extra.style.display="block";
+  if(!$("finderList").children.length)scrapeNearby("Dhanmondi");
+ }else{
+  extra.style.display="none";
+ }
+ $("featureModal").classList.add("active");
+}
+function closeFeature(){
+ $("featureModal").classList.remove("active");
+}
+
+document.addEventListener("keydown",e=>{
+ if(!simActive)return;
+ if($("dlg").open)return;
+ if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;
+ if(/^[0-9*#]$/.test(e.key)){press(e.key);}
+ else if(e.key==="Backspace"&&!off&&!run&&!msgs.length&&dial.length){
+  e.preventDefault();dial=dial.slice(0,-1);renderScreen();
+ }else if(e.key==="Enter"&&!off&&!run&&!msgs.length&&dial.length){
+  toggle();
+ }
+});
+
+$("list").onclick=e=>{
+ const card=e.target.closest(".hos[data-h]");
+ if(!card)return;
+ selHos=+card.dataset.h;
+ renderHospitalsAndMap();
+};
+$("list").onkeydown=e=>{
+ const card=e.target.closest(".hos[data-h]");
+ if(card&&(e.key==="Enter"||e.key===" ")){
+  e.preventDefault();selHos=+card.dataset.h;renderHospitalsAndMap();
+ }
+};
+
+$("mapSvg").onclick=e=>{
+ const pin=e.target.closest("[data-pin]");
+ if(!pin)return;
+ selHos=+pin.dataset.pin;
+ renderHospitalsAndMap();
+};
+$("mapSvg").onkeydown=e=>{
+ const pin=e.target.closest("[data-pin]");
+ if(pin&&(e.key==="Enter"||e.key===" ")){
+  e.preventDefault();selHos=+pin.dataset.pin;renderHospitalsAndMap();
+ }
+};
+
+$("play").onclick=toggle;
+$("restart").onclick=()=>{dial="";reset();};
+
+for(const [id,v] of [["on",false],["off",true]]){
+ $(id).onclick=()=>{
+  off=v;
+  document.body.classList.toggle("off",v);
+  $("on").className=v?"":"on";
+  $("off").className=v?"on":"";
+  reset();
+ };
+}
+
+for(const l of ["bn","en"]){
+ $(l).onclick=()=>{
+  lang=l;
+  $("bn").className=l==="bn"?"on":"";
+  $("en").className=l==="en"?"on":"";
+  renderAll();
+ };
+}
+
+$("tabs").onclick=e=>{
+ const btn=e.target.closest("button[data-t]");
+ if(!btn)return;
+ [...$("tabs").querySelectorAll("button")].forEach(b=>b.className=b===btn?"on":"");
+ document.querySelectorAll(".col").forEach((c,k)=>c.classList.toggle("show",k==btn.dataset.t));
+};
+
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
+ pendingActionKey=b.dataset.a;
+ $("dt").textContent=T().actions[pendingActionKey]+"?";
+ $("dlg").showModal();
+});
+$("no").onclick=()=>{$("dlg").close();pendingActionKey=null;};
+$("yes").onclick=()=>{
+ $("dlg").close();
+ lastActionKey=pendingActionKey;
+ if(pendingActionKey==="takeover"){
+  whoKey="agentOnCall";
+  stateKey="handoff";
+ }
+ pendingActionKey=null;
+ renderStatus();
+};
+
+setInterval(()=>{
+ if(run){
+  t+=100;
+  while(i<SCRIPT.length&&SCRIPT[i][0]<=t)step(SCRIPT[i++][1]);
+ }
+ if(calling){
+  secs+=.1;
+  if(run&&i>0&&i<SCRIPT.length)renderScreen();
+ }
+},100);
+
+const o=$("orb").getContext("2d"),w=$("wave").getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const ecgCanvas=$("ecgBg"),ecgCtx=ecgCanvas.getContext("2d");
+function sizeEcg(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ ecgCanvas.width=Math.max(1,window.innerWidth*dpr);
+ ecgCanvas.height=Math.max(1,window.innerHeight*dpr);
+ ecgCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+sizeEcg();
+window.addEventListener("resize",sizeEcg);
+function ecgWave(u){
+ const p=((u%1)+1)%1;
+ if(p>=0.12&&p<0.21)return 0.16*Math.sin((p-0.12)/0.09*Math.PI);
+ if(p>=0.28&&p<0.315)return -0.2*Math.sin((p-0.28)/0.035*Math.PI);
+ if(p>=0.315&&p<0.365)return 1.0*Math.sin((p-0.315)/0.05*Math.PI);
+ if(p>=0.365&&p<0.405)return -0.36*Math.sin((p-0.365)/0.04*Math.PI);
+ if(p>=0.50&&p<0.66)return 0.28*Math.sin((p-0.50)/0.16*Math.PI);
+ return 0;
+}
+function drawEcg(){
+ const W=window.innerWidth,H=window.innerHeight;
+ ecgCtx.clearRect(0,0,W,H);
+ // Subtle ECG grid
+ ecgCtx.strokeStyle="rgba(69,168,255,0.08)";
+ ecgCtx.lineWidth=1;
+ for(let x=0;x<W;x+=44){ecgCtx.beginPath();ecgCtx.moveTo(x,0);ecgCtx.lineTo(x,H);ecgCtx.stroke();}
+ for(let y=0;y<H;y+=44){ecgCtx.beginPath();ecgCtx.moveTo(0,y);ecgCtx.lineTo(W,y);ecgCtx.stroke();}
+ // Primary & secondary heartbeat traces
+ const sweep=((f*0.32)%1)*W;
+ const traces=[{baseY:H*0.50,amp:Math.min(130,H*0.16),cycles:3.4,lw:3.2,alpha:0.82,shift:0},{baseY:H*0.79,amp:Math.min(72,H*0.09),cycles:4.2,lw:2.2,alpha:0.46,shift:0.38}];
+ for(const tr of traces){
+  const step=4;
+  for(let x=0;x<W;x+=step){
+   const dist=((sweep-x)+W)%W;
+   const fade=1-dist/W;
+   const a=tr.alpha*(0.28+0.72*Math.pow(fade,1.5));
+   const y1=tr.baseY-ecgWave(x/W*tr.cycles+tr.shift)*tr.amp;
+   const y2=tr.baseY-ecgWave((x+step)/W*tr.cycles+tr.shift)*tr.amp;
+   ecgCtx.strokeStyle=`rgba(69,168,255,${a.toFixed(3)})`;
+   ecgCtx.lineWidth=tr.lw;
+   ecgCtx.beginPath();ecgCtx.moveTo(x,y1);ecgCtx.lineTo(x+step,y2);ecgCtx.stroke();
+  }
+  const hy=tr.baseY-ecgWave(sweep/W*tr.cycles+tr.shift)*tr.amp;
+  const glow=ecgCtx.createRadialGradient(sweep,hy,0,sweep,hy,22);
+  glow.addColorStop(0,`rgba(143,243,255,${tr.alpha})`);
+  glow.addColorStop(1,"rgba(69,168,255,0)");
+  ecgCtx.fillStyle=glow;ecgCtx.beginPath();ecgCtx.arc(sweep,hy,22,0,Math.PI*2);ecgCtx.fill();
+  ecgCtx.fillStyle="#8FF3FF";ecgCtx.beginPath();ecgCtx.arc(sweep,hy,3.6,0,Math.PI*2);ecgCtx.fill();
+ }
+}
+let f=0;
+function frame(){
+ f+=.008;
+ if(!simActive&&homeEl.classList.contains("active"))drawEcg();
+ if(speak>0&&run)speak-=.35;
+ const a=run&&speak>0?1:.15;
+ o.clearRect(0,0,480,480);
+ o.strokeStyle="rgba(255,255,255,.36)";
+ for(let k=0;k<72;k++){
+  const r=k*Math.PI/36;
+  o.beginPath();
+  o.moveTo(240+Math.cos(r)*216,240+Math.sin(r)*216);
+  o.lineTo(240+Math.cos(r)*(k%6?224:234),240+Math.sin(r)*(k%6?224:234));
+  o.stroke();
+ }
+ o.beginPath();o.arc(240,240,196,f*2,f*2+4.2);o.stroke();
+ const g=o.createRadialGradient(240,240,10,240,240,172);
+ g.addColorStop(0,"rgba(143,243,255,.78)");
+ g.addColorStop(.55,"rgba(69,168,255,.3)");
+ g.addColorStop(1,"rgba(21,86,192,0)");
+ o.fillStyle=g;o.beginPath();o.arc(240,240,172,0,7);o.fill();
+ for(let k=0;k<620;k++){
+  const y=1-2*(k+.5)/620,r=Math.sqrt(1-y*y),p=k*2.39996+f*3,R=132*(1+a*.12*Math.sin(y*9+f*40+k%7)),z=Math.sin(p)*r;
+  o.fillStyle=`rgba(220,252,255,${.22+(z+1)*.38})`;
+  o.beginPath();o.arc(240+Math.cos(p)*r*R,240+y*R,1.2+(z+1),0,7);o.fill();
+ }
+ w.clearRect(0,0,260,48);
+ for(const s of [1,-1]){
+  w.strokeStyle="rgba(255,255,255,.52)";w.beginPath();
+  for(let x=0;x<=260;x+=4){
+   const y=24+s*Math.sin(x/22+f*20)*(4+a*13);
+   x?w.lineTo(x,y):w.moveTo(x,y);
+   if(x%32===0){w.fillStyle="#8FF3FF";w.fillRect(x-2,y-2,4,4);}
+  }
+  w.stroke();
+ }
+ [...$("dots").children].forEach((d,k)=>d.style.opacity=run&&Math.sin(k*7.3+(f*12|0))>.2?.95:.2);
+ if(!still)requestAnimationFrame(frame);
+}
+
+reset();
+frame();
+if(still)setInterval(frame,500);
+</script>
+</body>
+</html>
